@@ -1,0 +1,600 @@
+{
+  "thresholds": {
+    "blur": "LapVar@H48 < 100",
+    "dark": "mean luma < 60 / 255",
+    "lowc": "RMS contrast std < 30",
+    "glare": ">=5% pixels with gray >= 245"
+  },
+  "splits": {
+    "train": {
+      "n": 2445,
+      "width": {
+        "min": 145,
+        "p5": 275.0,
+        "med": 499.0,
+        "p95": 804.8,
+        "max": 1213
+      },
+      "height": {
+        "min": 121,
+        "p5": 128.0,
+        "med": 128.0,
+        "p95": 128.0,
+        "max": 128
+      },
+      "aspect_ratio": {
+        "min": 1.13,
+        "med": 3.91,
+        "max": 9.48
+      },
+      "area_px": {
+        "min": 18560,
+        "med": 63872,
+        "max": 155264,
+        "max_min_ratio": 8.4
+      },
+      "luma": {
+        "p5": 46.4,
+        "med": 123.0,
+        "p95": 192.0
+      },
+      "contrast_std": {
+        "p5": 22.8,
+        "med": 40.1,
+        "p95": 59.4
+      },
+      "lapvar48": {
+        "p5": 18.7,
+        "med": 144.0,
+        "p95": 760.0
+      },
+      "degradation_counts": {
+        "any": 1347,
+        "any_pct": 55.1,
+        "blur": 935,
+        "blur_pct": 38.2,
+        "dark": 272,
+        "dark_pct": 11.1,
+        "lowc": 461,
+        "lowc_pct": 18.9,
+        "glare": 210,
+        "glare_pct": 8.6
+      }
+    },
+    "valid_v2": {
+      "n": 409,
+      "width": {
+        "min": 192,
+        "p5": 284.0,
+        "med": 497.0,
+        "p95": 768.0,
+        "max": 1167
+      },
+      "height": {
+        "min": 122,
+        "p5": 126.0,
+        "med": 128.0,
+        "p95": 128.0,
+        "max": 128
+      },
+      "aspect_ratio": {
+        "min": 1.5,
+        "med": 3.89,
+        "max": 9.12
+      },
+      "area_px": {
+        "min": 24576,
+        "med": 63488,
+        "max": 149376,
+        "max_min_ratio": 6.1
+      },
+      "luma": {
+        "p5": 58.6,
+        "med": 127.4,
+        "p95": 190.2
+      },
+      "contrast_std": {
+        "p5": 21.2,
+        "med": 39.5,
+        "p95": 56.8
+      },
+      "lapvar48": {
+        "p5": 20.2,
+        "med": 128.7,
+        "p95": 651.9
+      },
+      "degradation_counts": {
+        "any": 205,
+        "any_pct": 50.1,
+        "blur": 156,
+        "blur_pct": 38.1,
+        "dark": 24,
+        "dark_pct": 5.9,
+        "lowc": 80,
+        "lowc_pct": 19.6,
+        "glare": 31,
+        "glare_pct": 7.6
+      }
+    },
+    "test_v2": {
+      "n": 585,
+      "width": {
+        "min": 169,
+        "p5": 251.4,
+        "med": 520.0,
+        "p95": 783.4,
+        "max": 1395
+      },
+      "height": {
+        "min": 87,
+        "p5": 122.0,
+        "med": 128.0,
+        "p95": 128.0,
+        "max": 551
+      },
+      "aspect_ratio": {
+        "min": 1.32,
+        "med": 4.1,
+        "max": 10.9
+      },
+      "area_px": {
+        "min": 19278,
+        "med": 66048,
+        "max": 573040,
+        "max_min_ratio": 29.7
+      },
+      "luma": {
+        "p5": 51.6,
+        "med": 119.0,
+        "p95": 195.1
+      },
+      "contrast_std": {
+        "p5": 23.7,
+        "med": 40.0,
+        "p95": 57.3
+      },
+      "lapvar48": {
+        "p5": 26.0,
+        "med": 183.6,
+        "p95": 875.3
+      },
+      "degradation_counts": {
+        "any": 292,
+        "any_pct": 49.9,
+        "blur": 166,
+        "blur_pct": 28.4,
+        "dark": 52,
+        "dark_pct": 8.9,
+        "lowc": 100,
+        "lowc_pct": 17.1,
+        "glare": 70,
+        "glare_pct": 12.0
+      }
+    },
+    "cross_v2": {
+      "n": 1145,
+      "width": {
+        "min": 130,
+        "p5": 156.2,
+        "med": 210.0,
+        "p95": 266.8,
+        "max": 321
+      },
+      "height": {
+        "min": 38,
+        "p5": 44.0,
+        "med": 48.0,
+        "p95": 48.0,
+        "max": 48
+      },
+      "aspect_ratio": {
+        "min": 2.71,
+        "med": 4.44,
+        "max": 6.84
+      },
+      "area_px": {
+        "min": 6020,
+        "med": 9936,
+        "max": 15408,
+        "max_min_ratio": 2.6
+      },
+      "luma": {
+        "p5": 57.0,
+        "med": 125.1,
+        "p95": 191.5
+      },
+      "contrast_std": {
+        "p5": 17.4,
+        "med": 32.6,
+        "p95": 52.9
+      },
+      "lapvar48": {
+        "p5": 42.3,
+        "med": 268.9,
+        "p95": 1407.9
+      },
+      "degradation_counts": {
+        "any": 557,
+        "any_pct": 48.6,
+        "blur": 207,
+        "blur_pct": 18.1,
+        "dark": 68,
+        "dark_pct": 5.9,
+        "lowc": 465,
+        "lowc_pct": 40.6,
+        "glare": 36,
+        "glare_pct": 3.1
+      }
+    }
+  },
+  "stress_strata": {
+    "test_v2": {
+      "PPOCRv4_ctc20": {
+        "clean": {
+          "n": 293,
+          "em_pct": 97.78
+        },
+        "any": {
+          "n": 292,
+          "em_pct": 94.69
+        },
+        "blur": {
+          "n": 166,
+          "em_pct": 93.37
+        },
+        "dark": {
+          "n": 52,
+          "em_pct": 95.67
+        },
+        "lowc": {
+          "n": 100,
+          "em_pct": 89.75
+        },
+        "glare": {
+          "n": 70,
+          "em_pct": 97.5
+        }
+      },
+      "PPOCRv4_ctrl60": {
+        "clean": {
+          "n": 293,
+          "em_pct": 97.78
+        },
+        "any": {
+          "n": 292,
+          "em_pct": 95.72
+        },
+        "blur": {
+          "n": 166,
+          "em_pct": 94.43
+        },
+        "dark": {
+          "n": 52,
+          "em_pct": 96.15
+        },
+        "lowc": {
+          "n": 100,
+          "em_pct": 94.5
+        },
+        "glare": {
+          "n": 70,
+          "em_pct": 96.79
+        }
+      },
+      "M0": {
+        "clean": {
+          "n": 293,
+          "em_pct": 97.18
+        },
+        "any": {
+          "n": 292,
+          "em_pct": 95.38
+        },
+        "blur": {
+          "n": 166,
+          "em_pct": 94.58
+        },
+        "dark": {
+          "n": 52,
+          "em_pct": 97.6
+        },
+        "lowc": {
+          "n": 100,
+          "em_pct": 94.5
+        },
+        "glare": {
+          "n": 70,
+          "em_pct": 96.07
+        }
+      },
+      "M1": {
+        "clean": {
+          "n": 293,
+          "em_pct": 98.29
+        },
+        "any": {
+          "n": 292,
+          "em_pct": 95.98
+        },
+        "blur": {
+          "n": 166,
+          "em_pct": 95.18
+        },
+        "dark": {
+          "n": 52,
+          "em_pct": 96.63
+        },
+        "lowc": {
+          "n": 100,
+          "em_pct": 94.75
+        },
+        "glare": {
+          "n": 70,
+          "em_pct": 96.43
+        }
+      },
+      "M2": {
+        "clean": {
+          "n": 293,
+          "em_pct": 98.46
+        },
+        "any": {
+          "n": 292,
+          "em_pct": 96.32
+        },
+        "blur": {
+          "n": 166,
+          "em_pct": 95.18
+        },
+        "dark": {
+          "n": 52,
+          "em_pct": 96.63
+        },
+        "lowc": {
+          "n": 100,
+          "em_pct": 94.5
+        },
+        "glare": {
+          "n": 70,
+          "em_pct": 97.5
+        }
+      },
+      "PPOCRv5_Server": {
+        "clean": {
+          "n": 293,
+          "em_pct": 97.44
+        },
+        "any": {
+          "n": 292,
+          "em_pct": 94.69
+        },
+        "blur": {
+          "n": 166,
+          "em_pct": 92.77
+        },
+        "dark": {
+          "n": 52,
+          "em_pct": 95.67
+        },
+        "lowc": {
+          "n": 100,
+          "em_pct": 91.75
+        },
+        "glare": {
+          "n": 70,
+          "em_pct": 96.07
+        }
+      },
+      "PPOCRv6_Small": {
+        "clean": {
+          "n": 293,
+          "em_pct": 97.44
+        },
+        "any": {
+          "n": 292,
+          "em_pct": 95.55
+        },
+        "blur": {
+          "n": 166,
+          "em_pct": 93.67
+        },
+        "dark": {
+          "n": 52,
+          "em_pct": 97.6
+        },
+        "lowc": {
+          "n": 100,
+          "em_pct": 93.75
+        },
+        "glare": {
+          "n": 70,
+          "em_pct": 96.79
+        }
+      }
+    },
+    "cross_v2": {
+      "PPOCRv4_ctc20": {
+        "clean": {
+          "n": 588,
+          "em_pct": 94.43
+        },
+        "any": {
+          "n": 557,
+          "em_pct": 92.15
+        },
+        "blur": {
+          "n": 207,
+          "em_pct": 92.03
+        },
+        "dark": {
+          "n": 68,
+          "em_pct": 93.38
+        },
+        "lowc": {
+          "n": 465,
+          "em_pct": 91.67
+        },
+        "glare": {
+          "n": 36,
+          "em_pct": 90.28
+        }
+      },
+      "PPOCRv4_ctrl60": {
+        "clean": {
+          "n": 588,
+          "em_pct": 94.13
+        },
+        "any": {
+          "n": 557,
+          "em_pct": 93.9
+        },
+        "blur": {
+          "n": 207,
+          "em_pct": 93.48
+        },
+        "dark": {
+          "n": 68,
+          "em_pct": 95.22
+        },
+        "lowc": {
+          "n": 465,
+          "em_pct": 93.55
+        },
+        "glare": {
+          "n": 36,
+          "em_pct": 93.06
+        }
+      },
+      "M0": {
+        "clean": {
+          "n": 588,
+          "em_pct": 95.45
+        },
+        "any": {
+          "n": 557,
+          "em_pct": 93.76
+        },
+        "blur": {
+          "n": 207,
+          "em_pct": 92.27
+        },
+        "dark": {
+          "n": 68,
+          "em_pct": 94.12
+        },
+        "lowc": {
+          "n": 465,
+          "em_pct": 93.55
+        },
+        "glare": {
+          "n": 36,
+          "em_pct": 93.06
+        }
+      },
+      "M1": {
+        "clean": {
+          "n": 588,
+          "em_pct": 96.94
+        },
+        "any": {
+          "n": 557,
+          "em_pct": 94.25
+        },
+        "blur": {
+          "n": 207,
+          "em_pct": 93.36
+        },
+        "dark": {
+          "n": 68,
+          "em_pct": 95.22
+        },
+        "lowc": {
+          "n": 465,
+          "em_pct": 93.66
+        },
+        "glare": {
+          "n": 36,
+          "em_pct": 93.75
+        }
+      },
+      "M2": {
+        "clean": {
+          "n": 588,
+          "em_pct": 96.77
+        },
+        "any": {
+          "n": 557,
+          "em_pct": 95.06
+        },
+        "blur": {
+          "n": 207,
+          "em_pct": 93.72
+        },
+        "dark": {
+          "n": 68,
+          "em_pct": 97.06
+        },
+        "lowc": {
+          "n": 465,
+          "em_pct": 94.68
+        },
+        "glare": {
+          "n": 36,
+          "em_pct": 93.06
+        }
+      },
+      "PPOCRv5_Server": {
+        "clean": {
+          "n": 588,
+          "em_pct": 93.62
+        },
+        "any": {
+          "n": 557,
+          "em_pct": 92.55
+        },
+        "blur": {
+          "n": 207,
+          "em_pct": 91.18
+        },
+        "dark": {
+          "n": 68,
+          "em_pct": 92.65
+        },
+        "lowc": {
+          "n": 465,
+          "em_pct": 92.58
+        },
+        "glare": {
+          "n": 36,
+          "em_pct": 95.83
+        }
+      },
+      "PPOCRv6_Small": {
+        "clean": {
+          "n": 588,
+          "em_pct": 95.62
+        },
+        "any": {
+          "n": 557,
+          "em_pct": 94.43
+        },
+        "blur": {
+          "n": 207,
+          "em_pct": 94.2
+        },
+        "dark": {
+          "n": 68,
+          "em_pct": 95.59
+        },
+        "lowc": {
+          "n": 465,
+          "em_pct": 93.98
+        },
+        "glare": {
+          "n": 36,
+          "em_pct": 97.22
+        }
+      }
+    }
+  }
+}

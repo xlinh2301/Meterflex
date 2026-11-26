@@ -1,0 +1,186 @@
+Global:
+  debug: false
+  use_gpu: true
+  epoch_num: 40
+  log_smooth_window: 20
+  print_batch_step: 20
+  save_model_dir: ./runs/MeterFlex_M2/model
+  save_epoch_step: 40
+  eval_batch_step:
+  - 0
+  - 100
+  cal_metric_during_train: true
+  pretrained_model: null
+  checkpoints: null
+  save_inference_dir: null
+  use_visualdl: false
+  infer_img: null
+  character_dict_path: ./configs/digits.txt
+  max_text_length: 10
+  use_space_char: false
+  distributed: false
+  use_amp: true
+  seed: 42
+  save_res_path: ./runs/MeterFlex_M2/validation_predictions.txt
+Optimizer:
+  name: Adam
+  beta1: 0.9
+  beta2: 0.999
+  lr:
+    name: Cosine
+    learning_rate: 0.0005
+    warmup_epoch: 2
+  regularizer:
+    name: L2
+    factor: 3.0e-05
+Architecture:
+  name: MeterFlexModel
+  model_type: rec
+  algorithm: SVTR_LCNet
+  Transform: null
+  Backbone:
+    name: PacerLCNetV3
+    scale: 0.95
+    adapter_mode: none
+    adapter_stages:
+    - blocks4
+    - blocks5
+    adapter_ratio: 0.5
+    inception_kernels:
+    - 7
+    - 5
+  Head:
+    name: MeterFlexHead
+    d_model: 384
+    num_heads: 12
+    num_layers: 4
+    ffn_dim: 1536
+    dropout: 0.1
+    attn_dropout: 0.0
+    max_text_length: 10
+    vocab_size: 15
+    num_mp_heads: 3
+    use_parn: true
+    high_res_channels: 128
+    parn_hidden_dim: 64
+    parn_kernel_size: 3
+    prefix_noise: 0.1
+    use_valid_mask: false
+    decode_mode: consensus
+    view_weights:
+    - 1.0
+    - 0.5
+    - 0.25
+  Teacher:
+    config: ./configs/ppocrv4_teacher.yml
+    checkpoint: ./checkpoints/ppocrv4_init_20ep.pdparams
+    ctc_classes: 11
+    nrtr_classes: 14
+    attn_sigma: 1.0
+    init_backbone: true
+    init_head: true
+    freeze_backbone_steps: 300
+    backbone_lr_mult: 0.3
+    mp_grad_start_step: 600
+    mp_grad_end_step: 1200
+Loss:
+  name: MeterFlexLoss
+  eps: 0.1
+  lambda_kd: 0.5
+  lambda_attn: 0.0
+  lambda_hint: 0.1
+  kd_temperature: 2.0
+  attn_layers:
+  - -1
+  attn_substring: 3
+  mp_loss_weights:
+  - 1.0
+  - 0.5
+  - 0.5
+  anneal_start_step: 2800
+  anneal_end_step: 4400
+  guide_floor: 0.0
+PostProcess:
+  name: FlexAutoregressiveDecode
+Metric:
+  name: RecMetric
+  main_indicator: acc
+  ignore_space: false
+Train:
+  dataset:
+    name: MultiScaleDataSet
+    ds_width: false
+    ext_op_transform_idx: 1
+    data_dir: ./data/crops
+    label_file_list:
+    - ./data/manifests/train_list.txt
+    transforms:
+    - DecodeImage:
+        img_mode: BGR
+        channel_first: false
+    - RecConAug:
+        prob: 0.5
+        ext_data_num: 2
+        image_shape:
+        - 48
+        - 320
+        - 3
+        max_text_length: 10
+    - RecAug: null
+    - NRTRLabelEncode:
+        max_text_length: 10
+    - KeepKeys:
+        keep_keys:
+        - image
+        - label
+        - length
+        - valid_ratio
+  sampler:
+    name: MultiScaleSampler
+    scales:
+    - - 320
+      - 32
+    - - 320
+      - 48
+    - - 320
+      - 64
+    first_bs: 24
+    fix_bs: false
+    divided_factor:
+    - 8
+    - 16
+    is_training: true
+  loader:
+    shuffle: true
+    batch_size_per_card: 24
+    drop_last: true
+    num_workers: 3
+Eval:
+  dataset:
+    name: SimpleDataSet
+    data_dir: ./data/crops
+    label_file_list:
+    - ./data/manifests/valid_list.txt
+    transforms:
+    - DecodeImage:
+        img_mode: BGR
+        channel_first: false
+    - NRTRLabelEncode:
+        max_text_length: 10
+    - RecResizeImg:
+        image_shape:
+        - 3
+        - 48
+        - 320
+    - KeepKeys:
+        keep_keys:
+        - image
+        - label
+        - length
+        - valid_ratio
+  loader:
+    shuffle: false
+    drop_last: false
+    batch_size_per_card: 64
+    num_workers: 2
+profiler_options: null

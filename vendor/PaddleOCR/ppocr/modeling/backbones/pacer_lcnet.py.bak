@@ -1,0 +1,39 @@
+"""Multi-scale wrapper around PaddleOCR's unchanged PPLCNetV3 recognizer backbone."""
+
+import paddle.nn.functional as F
+
+from ppocr.modeling.backbones.rec_lcnetv3 import PPLCNetV3
+
+
+class PacerLCNetV3(PPLCNetV3):
+    """Return PP-OCRv4 semantic features plus an intermediate high-resolution map.
+
+    The stage layout and parameter names are inherited from PPLCNetV3, so all
+    original backbone weights load by name. The extra output is taken after
+    blocks4 (stride 2 in height, stride 1 in width) and adds no parameters.
+    """
+
+    def __init__(self, scale=0.95, **kwargs):
+        super().__init__(scale=scale, det=False, **kwargs)
+        self.out_channels = self.out_channels
+        self.highres_channels = self.make_channel(128 * scale)
+
+    @staticmethod
+    def make_channel(value):
+        # Match PaddleOCR's make_divisible without importing a private helper.
+        divisor = 16
+        value = int(value + divisor / 2) // divisor * divisor
+        return max(divisor, value)
+
+    def forward(self, x):
+        x = self.conv1(x)
+        x = self.blocks2(x)
+        x = self.blocks3(x)
+        high_res = self.blocks4(x)
+        x = self.blocks5(high_res)
+        x = self.blocks6(x)
+        if self.training:
+            semantic = F.adaptive_avg_pool2d(x, [1, 40])
+        else:
+            semantic = F.avg_pool2d(x, [3, 2])
+        return {"semantic": semantic, "high_res": high_res}
