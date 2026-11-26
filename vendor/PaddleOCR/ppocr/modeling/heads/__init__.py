@@ -60,14 +60,12 @@ def build_head(config):
         'MultiHead', 'PacerMultiHead', 'ABINetHead', 'TableMasterHead', 'SPINAttentionHead',
         'VLHead', 'SLAHead', 'RobustScannerHead', 'CT_Head', 'RFLHead',
         'DRRGHead', 'CANHead', 'SATRNHead', 'PFHeadLocal', 'ParseQHead',
-        'CPPDHead', 'FlexReaderAutoregressiveHead', 'MeterFlexHead'
+        'CPPDHead', 'MeterFlexHead'
     ]
 
     if config['name'] == 'MeterFlexHead':
-        from architectures.flex_reader.meterflex import MeterFlexHead
+        from meterflex.decoder import MeterFlexHead
 
-    if config['name'] == 'FlexReaderAutoregressiveHead':
-        from architectures.flex_reader.flex_ar import FlexReaderAutoregressiveHead
 
     if config['name'] == 'DRRGHead':
         from .det_drrg_head import DRRGHead

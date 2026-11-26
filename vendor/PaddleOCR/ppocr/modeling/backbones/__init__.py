@@ -53,14 +53,13 @@ def build_backbone(config, model_type):
         from .rec_shallow_cnn import ShallowCNN
         from .rec_lcnetv3 import PPLCNetV3
         from .pacer_lcnet import PacerLCNetV3
-        from pacer_backbone.modeling.ags_backbone import AGSLCNetV3
         from .rec_hgnet import PPHGNet_small
         from .rec_vit_parseq import ViTParseQ
         support_dict = [
             'MobileNetV1Enhance', 'MobileNetV3', 'ResNet', 'ResNetFPN', 'MTB',
             'ResNet31', 'ResNet45', 'ResNet_ASTER', 'MicroNet',
             'EfficientNetb3_PREN', 'SVTRNet', 'ViTSTR', 'ResNet32', 'ResNetRFL',
-            'DenseNet', 'ShallowCNN', 'PPLCNetV3', 'PacerLCNetV3', 'AGSLCNetV3', 'PPHGNet_small', 'ViTParseQ', 'ViT'
+            'DenseNet', 'ShallowCNN', 'PPLCNetV3', 'PacerLCNetV3', 'PPHGNet_small', 'ViTParseQ', 'ViT'
         ]
     elif model_type == 'e2e':
         from .e2e_resnet_vd_pg import ResNet

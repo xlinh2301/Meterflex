@@ -39,7 +39,6 @@ from .picodet_postprocess import PicoDetPostProcess
 from .ct_postprocess import CTPostProcess
 from .drrg_postprocess import DRRGPostprocess
 from .rec_postprocess import CANLabelDecode
-from architectures.flex_reader.flex_postprocess import FlexAutoregressiveDecode
 
 
 def build_post_process(config, global_config=None):
@@ -56,12 +55,14 @@ def build_post_process(config, global_config=None):
         'VLLabelDecode', 'PicoDetPostProcess', 'CTPostProcess',
         'RFLLabelDecode', 'DRRGPostprocess', 'CANLabelDecode',
         'SATRNLabelDecode', 'ParseQLabelDecode', 'CPPDLabelDecode',
-        'FlexAutoregressiveDecode'
+        'MeterFlexDecode'
     ]
 
     if config['name'] == 'PSEPostProcess':
         from .pse_postprocess import PSEPostProcess
         support_dict.append('PSEPostProcess')
+    if config['name'] == 'MeterFlexDecode':
+        from meterflex.decoder import MeterFlexDecode
 
     config = copy.deepcopy(config)
     module_name = config.pop('name')

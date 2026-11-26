@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 import paddle
-from architectures.pacer_net_v2.parn import PARNResidualNeck
+from meterflex.neck import PARNResidualNeck
 
 
 def run_smoke_test():

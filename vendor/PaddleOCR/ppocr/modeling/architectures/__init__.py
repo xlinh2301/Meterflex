@@ -25,12 +25,8 @@ __all__ = ["build_model", "apply_to_static"]
 
 
 def __getattr__(name):
-    # lazy: avoids a circular import with architectures.flex_reader
-    if name == "FlexGuidedModel":
-        from architectures.flex_reader.flex_guided import FlexGuidedModel
-        return FlexGuidedModel
     if name == "MeterFlexModel":
-        from architectures.flex_reader.meterflex import MeterFlexModel
+        from meterflex.model import MeterFlexModel
         return MeterFlexModel
     raise AttributeError(name)
 

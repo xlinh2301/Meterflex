@@ -8,7 +8,7 @@ import paddle.nn.functional as F
 from paddle.nn.initializer import Constant, Normal
 
 from ppocr.modeling.heads.rec_multi_head import MultiHead
-from architectures.pacer_net_v2 import PARNResidualNeck
+from meterflex.neck import PARNResidualNeck
 
 
 class PacerMultiHead(MultiHead):

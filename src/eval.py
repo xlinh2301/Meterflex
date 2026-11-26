@@ -69,15 +69,8 @@ def main():
     args = ap.parse_args()
 
     if args.r0:
-        from architectures.pacer_net_v2.parn import PARNResidualNeck
-
-        def _forward_no_row(self, sequence, high_res):
-            hidden = self.sequence_projection(sequence)
-            mixed = self.horizontal_mixer(hidden.transpose([0, 2, 1])).transpose([0, 2, 1])
-            mixed = mixed + self.channel_mixer(mixed)
-            return sequence + self.gamma * self.output_projection(mixed)
-
-        PARNResidualNeck.forward = _forward_no_row
+        from meterflex.neck import PARNResidualNeck
+        PARNResidualNeck.forward = PARNResidualNeck.forward_1d_only
 
     paddle.set_device(args.device)
     cfg = yaml.safe_load(Path(args.config).read_text())

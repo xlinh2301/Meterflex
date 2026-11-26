@@ -1,4 +1,10 @@
-"""Pitch-Adaptive Rearrangement Neck for PACER-Net v2 screening."""
+"""Physical-Aware Residual Neck (PARN) for MeterFlex.
+
+Refines the projected sequence memory ``M`` by pairing column-wise vertical
+row attention over an unpooled intermediate feature map ``H`` (12 rows) with
+a 1D depthwise-convolutional horizontal sequence mixer and residual MLP,
+injected through a zero-initialised output projection scaled by ``gamma``.
+"""
 
 from __future__ import annotations
 
@@ -19,13 +25,7 @@ def _zero_linear(in_features: int, out_features: int) -> nn.Linear:
 
 
 class PARNResidualNeck(nn.Layer):
-    """Zero-initialized post-SVTR residual neck.
-
-    The module receives the existing CTC sequence and the PACER high-resolution
-    feature map. Row attention creates vertical-aware evidence, a depthwise
-    horizontal mixer models neighboring timestep context, and a zero-initialized
-    projection adds the correction to the original sequence.
-    """
+    """Zero-initialised residual sequence-refinement neck (PARN)."""
 
     def __init__(
         self,
@@ -33,10 +33,10 @@ class PARNResidualNeck(nn.Layer):
         high_res_channels: int,
         hidden_dim: int = 64,
         kernel_size: int = 3,
-    ):
+    ) -> None:
         super().__init__()
-        if kernel_size % 2 == 0:
-            raise ValueError("kernel_size must be odd")
+        if kernel_size < 1 or kernel_size % 2 == 0:
+            raise ValueError(f"kernel_size must be positive and odd, got {kernel_size}")
         self.sequence_dim = int(sequence_dim)
         self.high_res_channels = int(high_res_channels)
         self.hidden_dim = int(hidden_dim)
@@ -75,10 +75,24 @@ class PARNResidualNeck(nn.Layer):
             nn.Linear(self.hidden_dim * 2, self.hidden_dim),
         )
         self.output_projection = _zero_linear(self.hidden_dim, self.sequence_dim)
-        # The zero output projection preserves identity while keeping a trainable path.
-        self.gamma = self.create_parameter(
-            shape=[1], default_initializer=Constant(1.0))
+        self.gamma = self.create_parameter(shape=[1], default_initializer=Constant(1.0))
         self.last_diagnostics = {}
+
+    def compute_row_attention(self, high_res: paddle.Tensor, target_width: int) -> tuple[paddle.Tensor, paddle.Tensor]:
+        """Compute permutation-invariant column descriptors via vertical row attention."""
+        resized = F.adaptive_avg_pool2d(high_res, [high_res.shape[2], target_width])
+        row_logits = self.row_score(resized).squeeze(1)
+        row_weights = F.softmax(row_logits, axis=1)
+        row_features = paddle.sum(resized * row_weights.unsqueeze(1), axis=2)
+        row_features = self.row_projection(row_features.transpose([0, 2, 1]))
+        return row_features, row_weights
+
+    def forward_1d_only(self, sequence: paddle.Tensor, high_res: paddle.Tensor | None = None) -> paddle.Tensor:
+        """1D-Mixer-Only forward path (vertical row attention disabled, r = 0)."""
+        hidden = self.sequence_projection(sequence)
+        mixed = self.horizontal_mixer(hidden.transpose([0, 2, 1])).transpose([0, 2, 1])
+        mixed = mixed + self.channel_mixer(mixed)
+        return sequence + self.gamma * self.output_projection(mixed)
 
     def forward(self, sequence: paddle.Tensor, high_res: paddle.Tensor) -> paddle.Tensor:
         if len(sequence.shape) != 3:
@@ -87,38 +101,22 @@ class PARNResidualNeck(nn.Layer):
             raise ValueError(f"Expected high_res [B,C,H,W], got {high_res.shape}")
         if high_res.shape[1] != self.high_res_channels:
             raise ValueError(
-                "high_res_channels must match the PACER high-resolution feature: "
-                f"expected {self.high_res_channels}, got {high_res.shape[1]}"
+                f"high_res_channels mismatch: expected {self.high_res_channels}, got {high_res.shape[1]}"
             )
         if sequence.shape[2] != self.sequence_dim:
             raise ValueError(
-                "sequence_dim must match the CTC encoder output: "
-                f"expected {self.sequence_dim}, got {sequence.shape[2]}"
+                f"sequence_dim mismatch: expected {self.sequence_dim}, got {sequence.shape[2]}"
             )
 
-        target_width = sequence.shape[1]
-        resized = F.adaptive_avg_pool2d(
-            high_res, [high_res.shape[2], target_width])
-        row_logits = self.row_score(resized).squeeze(1)
-        row_weights = F.softmax(row_logits, axis=1)
-        row_features = paddle.sum(
-            resized * row_weights.unsqueeze(1), axis=2)
-        row_features = row_features.transpose([0, 2, 1])
-        row_features = self.row_projection(row_features)
-
+        row_features, row_weights = self.compute_row_attention(high_res, sequence.shape[1])
         hidden = self.sequence_projection(sequence + row_features)
-        mixed = self.horizontal_mixer(hidden.transpose([0, 2, 1]))
-        mixed = mixed.transpose([0, 2, 1])
+        mixed = self.horizontal_mixer(hidden.transpose([0, 2, 1])).transpose([0, 2, 1])
         mixed = mixed + self.channel_mixer(mixed)
-        correction = self.output_projection(mixed)
-        output = sequence + self.gamma * correction
+        output = sequence + self.gamma * self.output_projection(mixed)
 
         self.last_diagnostics = {
             "row_entropy": -paddle.mean(
-                paddle.sum(
-                    row_weights * paddle.log(paddle.clip(row_weights, min=1e-8)),
-                    axis=1,
-                )
+                paddle.sum(row_weights * paddle.log(paddle.clip(row_weights, min=1e-8)), axis=1)
             ).detach(),
             "gamma": self.gamma.detach(),
         }

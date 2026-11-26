@@ -45,8 +45,7 @@ from .rec_satrn_loss import SATRNLoss
 from .rec_nrtr_loss import NRTRLoss
 from .rec_parseq_loss import ParseQLoss
 from .rec_cppd_loss import CPPDLoss
-from architectures.flex_reader.flex_guided import FlexGuidedLoss
-from architectures.flex_reader.meterflex import MeterFlexLoss
+from meterflex.losses import MeterFlexLoss
 
 # cls loss
 from .cls_loss import ClsLoss
@@ -80,7 +79,7 @@ def build_loss(config):
         'VQASerTokenLayoutLMLoss', 'LossFromOutput', 'PRENLoss', 'MultiLoss',
         'TableMasterLoss', 'SPINAttentionLoss', 'VLLoss', 'StrokeFocusLoss',
         'SLALoss', 'CTLoss', 'RFLLoss', 'DRRGLoss', 'CANLoss', 'TelescopeLoss',
-        'SATRNLoss', 'NRTRLoss', 'ParseQLoss', 'CPPDLoss', 'FlexGuidedLoss', 'MeterFlexLoss'
+        'SATRNLoss', 'NRTRLoss', 'ParseQLoss', 'CPPDLoss', 'MeterFlexLoss'
     ]
     config = copy.deepcopy(config)
     module_name = config.pop('name')

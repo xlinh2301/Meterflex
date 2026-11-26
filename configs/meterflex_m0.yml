@@ -101,7 +101,7 @@ Loss:
   anneal_end_step: 4400
   guide_floor: 0.0
 PostProcess:
-  name: FlexAutoregressiveDecode
+  name: MeterFlexDecode
 Metric:
   name: RecMetric
   main_indicator: acc
