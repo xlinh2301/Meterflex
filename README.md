@@ -20,9 +20,10 @@ Install Python 3.10–3.12 with PaddlePaddle (`>=2.6`) and clone this repository
 pip install -r requirements.txt
 ```
 
-To verify the installation and reproduce all Table 4 statistical tests offline (no dataset or GPU required):
+To verify the installation, run the unit tests, and reproduce all Table 4 statistical tests offline (no dataset or GPU required):
 
 ```bash
+python -m unittest discover -s tests -v
 python src/infer.py --smoke-test
 python scripts/run_statistical_validation.py
 ```
