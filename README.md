@@ -40,6 +40,8 @@ All variants are trained for 40 epochs across four random seeds (`42, 44, 45, 46
 | M3 (+ Attention guidance) | `configs/meterflex_m3.yml` | 14.75M | 96.75 ± 0.46 | 95.11 ± 0.83 | `MeterFlex_M3_seed{42,44,45,46}.pdparams` |
 | 1D-Mixer-Only (`r = 0`) | `configs/meterflex_m2.yml --r0` | 14.7M | 97.14 ± 0.53 | 95.48 ± 0.98 | `MeterFlex_1DMixerOnly_seed{42,44,45,46}.pdparams` |
 
+All checkpoints are hosted on Google Drive: [MeterFlex_v1_checkpoints](https://drive.google.com/drive/folders/1LI86YWfb14sNl0M02KJsrBSUNYVm6QLk) (20 MeterFlex weights, the 20-epoch PP-OCRv4 initialisation/teacher `ppocrv4_init_20ep.pdparams` with its training config, `SHA256SUMS.txt`, and `CHECKPOINT_REGISTRY.md`).
+
 Place downloaded `.pdparams` files under `./checkpoints/` and verify integrity:
 
 ```bash
@@ -48,7 +50,7 @@ cd checkpoints && sha256sum -c SHA256SUMS.txt
 
 ## Training & Evaluation
 
-Prepare your local dataset under `./data/` following [`docs/DATA_FORMAT.md`](docs/DATA_FORMAT.md), and place the 20-epoch PP-OCRv4 initialisation/teacher checkpoint at `./checkpoints/ppocrv4_init_20ep.pdparams`.
+Prepare your local dataset under `./data/` following [`docs/DATA_FORMAT.md`](docs/DATA_FORMAT.md), and place the 20-epoch PP-OCRv4 initialisation/teacher checkpoint at `./checkpoints/ppocrv4_init_20ep.pdparams` (from the same Drive folder; SHA-256 `8dbe8380d95612687ef5a03e3f14de66be77723fafca8d527b7315ee3c53427b`).
 
 - **Train a variant.** Pass the config and random seed (`--r0` disables PARN vertical row attention from step 0):
 
